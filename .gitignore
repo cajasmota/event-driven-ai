@@ -1,0 +1,41 @@
+### OS / Editor ###
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*.tmp
+*.log
+
+### Root env files ###
+.env
+.env.*
+!.env.example
+
+### Gradle / Java ###
+.gradle/
+build/
+**/build/
+out/
+target/
+*.iml
+
+### Node / Next.js (frontend) ###
+frontend/node_modules/
+frontend/.next/
+frontend/.vercel/
+frontend/.turbo/
+frontend/.env.local
+frontend/.env*
+!frontend/.env.example
+frontend/coverage/
+
+### Scripts logs / pids ###
+scripts/local-logs/
+scripts/local-logs/*.log
+scripts/local-logs/*.pid
+
+### Misc caches ###
+.cache/
+**/.cache/

@@ -1,0 +1,11 @@
+rootProject.name = 'event-driven-ai'
+
+include ':common-models:lib'
+include ':services:feedback-ingest-service'
+include ':services:ai-triage-service'
+include ':services:offer-assign-service'
+include ':services:opportunity-service'
+include ':services:followup-task-service'
+include ':services:status-broadcaster-service'
+include ':services:customer-data-service'
+include ':services:offer-data-service'

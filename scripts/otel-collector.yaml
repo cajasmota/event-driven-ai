@@ -1,0 +1,25 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+processors:
+  batch: {}
+
+exporters:
+  debug:
+    verbosity: detailed
+  kafka:
+    brokers:
+      - host.docker.internal:19092
+    topic: otel-trace-spans
+    # Use OTLP protobuf encoding for spans
+    encoding: otlp_proto
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [debug, kafka]

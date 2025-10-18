@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* Optional: limit scan scope (Tailwind v4) */
+/* @source "./src/**//*.{js,ts,jsx,tsx,mdx}" */

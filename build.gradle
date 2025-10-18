@@ -1,0 +1,50 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        mavenLocal()
+    }
+}
+
+plugins {
+    id 'io.quarkus' version '3.28.3' apply false
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    group = 'io.triage'
+    version = '1.0.0-SNAPSHOT'
+
+    repositories {
+        mavenCentral()
+        mavenLocal()
+    }
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+
+}
+
+project(':common-models:lib') {
+    // Additional dependencies for models can be added later (e.g., Jackson)
+}
+
+configure([
+    project(':services:feedback-ingest-service'),
+    project(':services:ai-triage-service'),
+    project(':services:offer-assign-service'),
+    project(':services:opportunity-service'),
+    project(':services:followup-task-service'),
+    project(':services:status-broadcaster-service'),
+    project(':services:customer-data-service'),
+    project(':services:offer-data-service')
+]) {
+    apply plugin: 'io.quarkus'
+
+    dependencies {
+        implementation project(':common-models:lib')
+    }
+}
